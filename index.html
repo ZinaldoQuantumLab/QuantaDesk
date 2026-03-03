@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zinaldo Quantum Lab — Formulaires Projet Étude</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Exo+2:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="header">
+  <div class="lab-badge">
+    <span class="badge-dot"></span>
+    SYSTÈME ACTIF — ZQL-RESEARCH-v4.7
+  </div>
+  <div class="main-title">ZINALDO<br>QUANTUM LAB</div>
+  <div class="sub-title">Système de Formulaires — Projet Étude</div>
+</div>
+
+<!-- ══ TAB NAVIGATION ══ -->
+<nav class="tabs">
+  <button class="tab-btn active" onclick="switchTab(0)">
+    <span class="tab-num">01</span>INSCRIPTION
+  </button>
+  <button class="tab-btn" onclick="switchTab(1)">
+    <span class="tab-num">02</span>PROTOCOLE
+  </button>
+  <button class="tab-btn" onclick="switchTab(2)">
+    <span class="tab-num">03</span>ÉVALUATION
+  </button>
+  <button class="tab-btn" onclick="switchTab(3)">
+    <span class="tab-num">04</span>RAPPORT
+  </button>
+</nav>
+
+<div class="form-container">
+
+  <!-- ═══ FORM 1 — INSCRIPTION ═══ -->
+  <div class="form-panel active" id="panel-0">
+    <div class="progress-track"><div class="progress-fill" style="width:25%"></div></div>
+
+    <div class="panel-header">
+      <div class="panel-icon">🧬</div>
+      <div>
+        <div class="panel-title">ENREGISTREMENT DU CHERCHEUR</div>
+        <div class="panel-desc">Identification et profil de recherche — Niveau d'accès: Classe-Alpha</div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Identité du Participant</div>
+      <div class="form-grid">
+        <div class="field-wrap">
+          <label class="field-label">Nom Complet <span>*</span></label>
+          <input type="text" placeholder="ex: Dr. Marie Curie" id="f1-nom">
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Matricule ZQL <span>*</span></label>
+          <input type="text" placeholder="ZQL-XXXX-XXXX" id="f1-matricule">
+          <div class="id-tag">Laissez vide pour génération automatique</div>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Email Institutionnel <span>*</span></label>
+          <input type="email" placeholder="nom@institution.edu" id="f1-email">
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Date d'Entrée</label>
+          <input type="date" id="f1-date">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Domaine de Spécialisation</div>
+      <div class="form-grid">
+        <div class="field-wrap">
+          <label class="field-label">Secteur Principal <span>*</span></label>
+          <select id="f1-secteur">
+            <option value="">— Sélectionner —</option>
+            <option>Physique Quantique</option>
+            <option>Informatique Théorique</option>
+            <option>Biologie Moléculaire</option>
+            <option>Mathématiques Appliquées</option>
+            <option>Neurosciences Computationnelles</option>
+            <option>Cryptographie Avancée</option>
+            <option>Astrophysique</option>
+          </select>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Niveau d'Expertise</label>
+          <select id="f1-niveau">
+            <option>Doctorant</option>
+            <option>Post-Doctorat</option>
+            <option>Chercheur Senior</option>
+            <option>Directeur de Recherche</option>
+            <option>Professeur Associé</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Mots-Clés de Recherche</div>
+      <div class="field-wrap">
+        <label class="field-label">Tags Thématiques</label>
+        <div class="tags-container" id="tags-container" onclick="document.getElementById('tag-input').focus()">
+          <input class="tag-input" id="tag-input" placeholder="Tapez un tag + Entrée..." onkeydown="addTag(event)">
+        </div>
+        <div class="id-tag">Appuyez sur Entrée pour ajouter un tag</div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Disponibilité &amp; Accès</div>
+      <div class="options-grid">
+        <label class="option-item">
+          <input type="checkbox" checked>
+          <label>Accès Laboratoire Alpha</label>
+        </label>
+        <label class="option-item">
+          <input type="checkbox">
+          <label>Accès Serveurs Quantum</label>
+        </label>
+        <label class="option-item">
+          <input type="checkbox">
+          <label>Protocoles Classifiés</label>
+        </label>
+        <label class="option-item">
+          <input type="checkbox" checked>
+          <label>Base de Données ZQL</label>
+        </label>
+      </div>
+    </div>
+
+    <button class="btn-submit" onclick="submitForm(0)">⬡ ENREGISTRER LE CHERCHEUR</button>
+    <div class="success-msg" id="success-0">
+      <div class="success-icon">✦</div>
+      <h3>ENREGISTREMENT CONFIRMÉ</h3>
+      <p>Votre profil chercheur a été intégré dans le système ZQL. Matricule généré avec succès.</p>
+    </div>
+  </div>
+
+  <!-- ═══ FORM 2 — PROTOCOLE ═══ -->
+  <div class="form-panel" id="panel-1">
+    <div class="progress-track"><div class="progress-fill" style="width:50%"></div></div>
+
+    <div class="panel-header">
+      <div class="panel-icon">⚛️</div>
+      <div>
+        <div class="panel-title">DÉFINITION DU PROTOCOLE</div>
+        <div class="panel-desc">Paramètres expérimentaux et conditions d'étude</div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Identité du Projet</div>
+      <div class="form-grid">
+        <div class="field-wrap">
+          <label class="field-label">Titre du Projet <span>*</span></label>
+          <input type="text" placeholder="ex: Étude de l'Intrication Quantique en Conditions Ambiantes">
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Code Projet</label>
+          <input type="text" placeholder="ZQL-PRJ-2026-XXX">
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Date de Début <span>*</span></label>
+          <input type="date">
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Date de Fin Estimée</label>
+          <input type="date">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Paramètres Quantitatifs</div>
+      <div class="form-grid">
+        <div class="field-wrap">
+          <label class="field-label">Nombre de Participants</label>
+          <input type="number" placeholder="0" min="1" max="1000">
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Budget Alloué (€)</label>
+          <input type="number" placeholder="0.00">
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Durée (semaines)</label>
+          <input type="number" placeholder="12" min="1">
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Itérations Prévues</label>
+          <input type="number" placeholder="3" min="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Niveau de Priorité</div>
+      <div class="field-wrap">
+        <label class="field-label">Indice de Priorité Stratégique</label>
+        <div class="range-wrap">
+          <input type="range" min="1" max="10" value="7" oninput="document.getElementById('prio-val').textContent = this.value">
+          <div class="range-val" id="prio-val">7</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Méthode Expérimentale</div>
+      <div class="options-grid">
+        <label class="option-item">
+          <input type="radio" name="methode" checked>
+          <label>Étude Contrôlée Double-Aveugle</label>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="methode">
+          <label>Observation Longitudinale</label>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="methode">
+          <label>Simulation Monte-Carlo</label>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="methode">
+          <label>Analyse Computationnelle</label>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Hypothèse Principale</div>
+      <div class="field-wrap form-grid full">
+        <textarea placeholder="Décrivez l'hypothèse centrale de votre projet d'étude. Incluez les variables indépendantes, dépendantes, et les résultats attendus..."></textarea>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Documents Joints</div>
+      <div class="upload-zone" onclick="alert('Simuler un upload de fichier')">
+        <div class="upload-icon">📡</div>
+        <div class="upload-text">Déposer vos fichiers ici ou cliquer pour parcourir</div>
+        <div class="upload-hint">PDF, DOCX, CSV — MAX 50MB PAR FICHIER</div>
+      </div>
+    </div>
+
+    <button class="btn-submit" onclick="submitForm(1)">⬡ SOUMETTRE LE PROTOCOLE</button>
+    <div class="success-msg" id="success-1">
+      <div class="success-icon">✦</div>
+      <h3>PROTOCOLE ENREGISTRÉ</h3>
+      <p>Le protocole a été soumis au comité de validation ZQL. Référence attribuée.</p>
+    </div>
+  </div>
+
+  <!-- ═══ FORM 3 — ÉVALUATION ═══ -->
+  <div class="form-panel" id="panel-2">
+    <div class="progress-track"><div class="progress-fill" style="width:75%"></div></div>
+
+    <div class="panel-header">
+      <div class="panel-icon">📊</div>
+      <div>
+        <div class="panel-title">GRILLE D'ÉVALUATION</div>
+        <div class="panel-desc">Scoring multidimensionnel — Analyse de performance en temps réel</div>
+      </div>
+    </div>
+
+    <div class="metrics-row">
+      <div class="metric-box"><div class="metric-val" id="m-score">—</div><div class="metric-label">Score Global</div></div>
+      <div class="metric-box"><div class="metric-val" id="m-criteres">0</div><div class="metric-label">Critères Évalués</div></div>
+      <div class="metric-box"><div class="metric-val" id="m-niveau">—</div><div class="metric-label">Niveau Atteint</div></div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Critères Scientifiques</div>
+
+      <div class="score-bar-wrap">
+        <div class="score-bar-label"><span>Rigueur Méthodologique</span><span id="v1">—</span></div>
+        <div class="range-wrap" style="margin-bottom:8px">
+          <input type="range" min="0" max="100" value="0" oninput="updateScore(this, 'v1')">
+        </div>
+        <div class="score-bar-track"><div class="score-bar-fill" id="b1" style="width:0%"></div></div>
+      </div>
+
+      <div class="score-bar-wrap">
+        <div class="score-bar-label"><span>Originalité de la Recherche</span><span id="v2">—</span></div>
+        <div class="range-wrap" style="margin-bottom:8px">
+          <input type="range" min="0" max="100" value="0" oninput="updateScore(this, 'v2')">
+        </div>
+        <div class="score-bar-track"><div class="score-bar-fill" id="b2" style="width:0%"></div></div>
+      </div>
+
+      <div class="score-bar-wrap">
+        <div class="score-bar-label"><span>Qualité des Données</span><span id="v3">—</span></div>
+        <div class="range-wrap" style="margin-bottom:8px">
+          <input type="range" min="0" max="100" value="0" oninput="updateScore(this, 'v3')">
+        </div>
+        <div class="score-bar-track"><div class="score-bar-fill" id="b3" style="width:0%"></div></div>
+      </div>
+
+      <div class="score-bar-wrap">
+        <div class="score-bar-label"><span>Reproductibilité</span><span id="v4">—</span></div>
+        <div class="range-wrap" style="margin-bottom:8px">
+          <input type="range" min="0" max="100" value="0" oninput="updateScore(this, 'v4')">
+        </div>
+        <div class="score-bar-track"><div class="score-bar-fill" id="b4" style="width:0%"></div></div>
+      </div>
+
+      <div class="score-bar-wrap">
+        <div class="score-bar-label"><span>Impact Potentiel</span><span id="v5">—</span></div>
+        <div class="range-wrap" style="margin-bottom:8px">
+          <input type="range" min="0" max="100" value="0" oninput="updateScore(this, 'v5')">
+        </div>
+        <div class="score-bar-track"><div class="score-bar-fill" id="b5" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Observations du Comité</div>
+      <div class="form-grid full">
+        <div class="field-wrap">
+          <label class="field-label">Points Forts Identifiés</label>
+          <textarea placeholder="Listez les forces majeures du projet observées lors de l'évaluation..."></textarea>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Axes d'Amélioration</label>
+          <textarea placeholder="Recommandations pour optimiser la qualité de la recherche..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Verdict Final</div>
+      <div class="options-grid">
+        <label class="option-item">
+          <input type="radio" name="verdict">
+          <label>✅ Approuvé — Publication</label>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="verdict">
+          <label>🔄 Révisions Requises</label>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="verdict">
+          <label>⏸ Suspendu — Complément</label>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="verdict">
+          <label>❌ Rejeté — Non Conforme</label>
+        </label>
+      </div>
+    </div>
+
+    <button class="btn-submit" onclick="submitForm(2)">⬡ VALIDER L'ÉVALUATION</button>
+    <div class="success-msg" id="success-2">
+      <div class="success-icon">✦</div>
+      <h3>ÉVALUATION TRANSMISE</h3>
+      <p>La grille d'évaluation a été archivée et transmise à l'équipe de direction ZQL.</p>
+    </div>
+  </div>
+
+  <!-- ═══ FORM 4 — RAPPORT FINAL ═══ -->
+  <div class="form-panel" id="panel-3">
+    <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+
+    <div class="panel-header">
+      <div class="panel-icon">🛰️</div>
+      <div>
+        <div class="panel-title">RAPPORT DE SYNTHÈSE FINAL</div>
+        <div class="panel-desc">Consolidation des résultats — Archivage ZQL Niveau Omega</div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Référence du Rapport</div>
+      <div class="form-grid">
+        <div class="field-wrap">
+          <label class="field-label">Code Rapport <span>*</span></label>
+          <input type="text" placeholder="ZQL-RPT-2026-XXX">
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Version du Document</label>
+          <input type="text" placeholder="v1.0.0">
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Date de Soumission</label>
+          <input type="date">
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Classification</label>
+          <select>
+            <option>Public — Open Science</option>
+            <option>Restreint — Usage Interne</option>
+            <option>Confidentiel — Comité Directeur</option>
+            <option>Top Secret — Conseil ZQL</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Résumé Exécutif</div>
+      <div class="form-grid full">
+        <div class="field-wrap">
+          <label class="field-label">Abstract (250 mots max) <span>*</span></label>
+          <textarea style="min-height:140px" placeholder="Rédigez le résumé exécutif de votre étude: objectifs, méthodologie, résultats clés et conclusions principales..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Résultats Quantifiés</div>
+      <div class="form-grid">
+        <div class="field-wrap">
+          <label class="field-label">Taux de Succès (%)</label>
+          <div class="range-wrap">
+            <input type="range" min="0" max="100" value="0" oninput="document.getElementById('success-rate').textContent = this.value + '%'">
+            <div class="range-val" id="success-rate">0%</div>
+          </div>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Indice de Confiance (%)</label>
+          <div class="range-wrap">
+            <input type="range" min="0" max="100" value="0" oninput="document.getElementById('conf-rate').textContent = this.value + '%'">
+            <div class="range-val" id="conf-rate">0%</div>
+          </div>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Anomalies Détectées</label>
+          <input type="number" placeholder="0" min="0">
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Publications Générées</label>
+          <input type="number" placeholder="0" min="0">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Dissémination</div>
+      <div class="options-grid">
+        <label class="option-item">
+          <input type="checkbox">
+          <label>Journal Quantique ZQL</label>
+        </label>
+        <label class="option-item">
+          <input type="checkbox">
+          <label>Conférence Internationale</label>
+        </label>
+        <label class="option-item">
+          <input type="checkbox">
+          <label>Dépôt Open Access</label>
+        </label>
+        <label class="option-item">
+          <input type="checkbox">
+          <label>Brevet Technologique</label>
+        </label>
+        <label class="option-item">
+          <input type="checkbox">
+          <label>Rapport Gouvernemental</label>
+        </label>
+        <label class="option-item">
+          <input type="checkbox">
+          <label>Base de Données ZQL</label>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">// Signature Numérique</div>
+      <div class="form-grid">
+        <div class="field-wrap">
+          <label class="field-label">Responsable Principal <span>*</span></label>
+          <input type="text" placeholder="Nom complet du responsable">
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Co-Signataire</label>
+          <input type="text" placeholder="Nom du co-signataire">
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-submit" onclick="submitForm(3)">⬡ ARCHIVER LE RAPPORT FINAL</button>
+    <div class="success-msg" id="success-3">
+      <div class="success-icon">✦</div>
+      <h3>RAPPORT ARCHIVÉ — NIVEAU OMEGA</h3>
+      <p>Votre rapport de synthèse est désormais intégré dans les archives permanentes du Zinaldo Quantum Lab. Certificat d'archivage généré.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="quantum-sig">
+  © 2026 ZINALDO QUANTUM LAB · TOUS DROITS RÉSERVÉS · SYSTÈME ZQL-FORMS v4.7 · CRYPTOGRAPHICALLY SECURED
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
